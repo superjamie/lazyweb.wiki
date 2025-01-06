@@ -10,6 +10,7 @@
 * [GPT4ALL](https://www.nomic.ai/gpt4all) - MIT license, Linux Flatpak, local GUI with model browser and API server
 * [Msty](https://msty.app/) - Proprietary, non-commercial, Linux AppImage, local GUI with model browser and prompt library
 * [Ollama](https://ollama.com/) - API server with web interface (I think? didn't really like its sideload method so don't use it)
+* [Llamafile](https://github.com/Mozilla-Ocho/llamafile) - creates a single binary of llama.cpp and a model which runs anywhere (Lin/Mac/Win)
 * [Kobold.cpp](https://github.com/LostRuins/koboldcpp), [SillyTavern](https://docs.sillytavern.app/installation/docker/), [Oogabooga](https://github.com/oobabooga/text-generation-webui) - used by storytelling / roleplay folks, UI specialised for loading "character" cards
 
 ## Models
@@ -17,9 +18,12 @@
 General
 
 - Use the "Instruct" or "Chat" version of a model to get an experience like ChatGPT/Claude
-- If using quants, quality starts to drop after Q6, but Q4 is probably still better than a smaller model. This used to be more correct and predictable in 2023 than 2025.
 - If a general release model is over 9 months old it's probably not worth using, only a very lucky specialist finetune might last that long.
 - If a model is over 12 months old it's almost certainly been superceded.
+- "Quantization" changes a model from 32-bit or 16-bit floating point (slow, high memory requirement, accurate) to 8-bit or smaller integers (faster, smaller memory requirement, less accurate).
+- As a general rule, at Q8: billions of parameters = filesize = RAM requirement, so an 8B model is an 8Gb file and needs ~8Gb RAM.
+- In 2023, models were less "dense" and it was always better to use a larger model at a smaller quant, even using Q2.
+- In 2025, models are more dense and can suffer quality loss sooner. Some models becomes useless as high as Q6, some are still good at Q4.
 
 Very Small - under 8B, CPU inference is possible and useful
 
@@ -61,12 +65,15 @@ If you have nVidia GPU, follow your distro instructions to setup drivers and CUD
 
 If you have Intel Arc GPU, use Vulkan inference (slow but faster than CPU) or sell it and buy a nVidia. The Intel software ecosystem is just not there. OneAPI is confusing/impossible. IPEX-LLM only provides an outdated fork of llama.cpp. Such a shame because Arc A770 is by far the cheapest way to get 16G VRAM and 17 TFLOPS. Come on Intel, get your act together!
 
+In you have Intel UHD graphics, use CPU inference, the GPU will be slower than the CPU.
+
 ## Inference Performance
 
 - [llama.cpp performance on Apple Silicon](https://github.com/ggerganov/llama.cpp/discussions/4167)
 - https://github.com/XiongjieDai/GPU-Benchmarks-on-LLM-Inference
+- https://www.reddit.com/r/StableDiffusion/comments/13hyn0c/selfreported_gpus_and_iterationssecond_based_on/
 
-tl;dr - Inference performance scales almost exactly with RAM bandwidth.
+Inference performance scales almost exactly with RAM bandwidth.
 
 Using an AMD Ryzen 5 5600G, inference speed is no different with CPU or ROCm because the system RAM is the bottleneck. Faster RAM helps more than anything else. 2166 MHz RAM at 5 tok/sec, 3200 MHZ RAM at 15 tok/sec (Llama 3.2 3B).
 
