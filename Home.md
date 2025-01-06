@@ -59,6 +59,7 @@ External
 
 ## Tech
 
+* [AI / LLM (Artificial Intelligence / Large Language Models)](AI-LLM)
 * [Android Apps](Tech-Android-Apps)
 * [C Programming](Tech-C-Programming)
 * [Classic Macintosh](Classic-Mac) - Apple computers with 68k CPU
