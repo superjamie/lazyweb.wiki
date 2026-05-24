@@ -8,7 +8,7 @@ Mostly early computer history.
 * [Triumph of the Nerds (1996)](http://www.imdb.com/title/tt0115398/) - Cringely three-parter on the Altair, IBM PC, Apple, and Microsoft
 * [Code Rush (2000)](https://www.youtube.com/watch?v=4Q7FTjhvZ7Y) - Netscape and open source
 * [Revolution OS (2001)](https://www.youtube.com/watch?v=jw8K460vx1c) - Linux and Open Source
-* [The Internet's Own Boy (2014)](https://www.youtube.com/watch?v=vXr-2hwTk58) - Aaron Swartz
+* [The Internet's Own Boy (2014)](https://www.youtube.com/watch?v=3Q6Fzbgs_Lg) - Aaron Swartz
 
 ## Fictional Movies
 
